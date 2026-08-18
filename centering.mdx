@@ -1,0 +1,75 @@
+---
+title: "How to Center a Readme Typing SVG on Your Profile"
+sidebarTitle: "Centering"
+description: "Center your animated typing SVG horizontally on a GitHub README page using HTML wrapper elements and the center and vCenter URL parameters."
+---
+
+Readme Typing SVG supports two distinct centering concepts: aligning the SVG image itself within your README page layout, and centering the animated text within the SVG canvas. This page covers both techniques and how to combine them for a polished profile.
+
+## Centering the Image on the Page
+
+Standard Markdown image syntax (`![alt](url)`) does not support text alignment attributes. To horizontally center the SVG on your GitHub README, you must wrap the image in an HTML element with the `align` attribute.
+
+Use a `<p align="center">` or `<div align="center">` wrapper around your image tag:
+
+```html
+<p align="center">
+  <a href="https://git.io/typing-svg">
+    <img src="https://readme-typing-svg.demolab.com/?lines=Hello+World&center=true&width=380&height=50" />
+  </a>
+</p>
+```
+
+GitHub's Markdown renderer strips most inline styles, but it does honour the `align` attribute on block-level HTML elements.
+
+<Note>
+  Use `align="center"` on the wrapper element. The CSS property `style="text-align:center"` is **not** supported in GitHub Markdown and will be silently stripped, leaving the image left-aligned.
+</Note>
+
+## Centering Text Within the SVG Canvas
+
+Even when the SVG itself is centered on the page, the text inside it renders left-aligned by default. Two URL parameters control text placement within the canvas:
+
+<ParamField query="center" type="boolean" default="false">
+  Horizontally centers each line of text within the SVG canvas. Set to `true` to align text to the middle rather than the left edge.
+</ParamField>
+
+<ParamField query="vCenter" type="boolean" default="false">
+  Vertically centers text within the canvas height. Without this, text is anchored above the midpoint. Set to `true` for balanced vertical positioning.
+</ParamField>
+
+<Tip>
+  Use `center=true&vCenter=true` together for the most balanced result — text will sit in the visual center of the SVG both horizontally and vertically.
+</Tip>
+
+When using `center=true`, make sure the `width` parameter is wide enough to accommodate your longest line. If the canvas is too narrow, centered text can overflow and be clipped.
+
+## Combined Example
+
+The snippet below centers the SVG on the README page **and** centers the animated text within the canvas:
+
+```html
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com/?lines=Engineer+%C2%B7+Builder;Full+Stack+Developer&center=true&vCenter=true&width=440&height=60&font=Fira+Code&color=2196f3" />
+</p>
+```
+
+<CardGroup cols={2}>
+  <Card title="center=true" icon="align-center">
+    Each text line is horizontally centered within the SVG width. Pair with a generous `width` value so long lines are not cut off.
+  </Card>
+  <Card title="vCenter=true" icon="arrow-up-down">
+    Text is vertically centered within the SVG height. Most useful when `height` is larger than the default `50px`.
+  </Card>
+</CardGroup>
+
+## Parameter Quick Reference
+
+| Parameter | Value | Effect |
+|-----------|-------|--------|
+| `center` | `true` | Horizontally center text within the SVG |
+| `vCenter` | `true` | Vertically center text within the SVG |
+| `width` | e.g. `440` | Set canvas width; increase to prevent overflow |
+| `height` | e.g. `60` | Set canvas height; increase for taller centered layouts |
+
+Wrap the resulting `<img>` tag in `<p align="center">…</p>` to center the entire SVG within your README column.

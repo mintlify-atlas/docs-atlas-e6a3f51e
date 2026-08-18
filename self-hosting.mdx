@@ -1,0 +1,118 @@
+---
+title: "Self-Hosting Readme Typing SVG on Your Own Server"
+sidebarTitle: "Self-Hosting"
+description: "Deploy your own instance of Readme Typing SVG on Heroku or any PHP-enabled server for full control over uptime, customization, and rate limits."
+---
+
+Readme Typing SVG is a PHP application you can run on your own infrastructure. Self-hosting gives you full control over uptime, lets you modify the source code, and removes any dependency on `readme-typing-svg.demolab.com`. This page walks through deployment on Heroku and on a generic PHP-capable web host.
+
+## Why Self-Host?
+
+<CardGroup cols={3}>
+  <Card title="Uptime Control" icon="server">
+    Your instance is independent of the shared demolab service. SLA and availability are entirely in your hands.
+  </Card>
+  <Card title="Source Customization" icon="code">
+    Add custom fonts, change default parameter values, or integrate caching — the full PHP source is yours to modify.
+  </Card>
+  <Card title="No Rate Limits" icon="gauge-high">
+    Avoid shared-service rate limits or throttling by running a dedicated instance for your projects or organization.
+  </Card>
+</CardGroup>
+
+## Requirements
+
+- **Heroku account** (free tier is sufficient) — for the one-click deploy path, **or**
+- Any **PHP-enabled web host** — for the manual deploy path
+
+The application has no database dependencies. Any host that can serve PHP files is compatible.
+
+## Option 1 — Deploy to Heroku
+
+<Steps>
+  <Step title="Sign in to Heroku">
+    Go to [heroku.com](https://heroku.com) and sign in to your account. If you don't have one, create a free account before continuing.
+  </Step>
+  <Step title="Open the Deploy Page">
+    Click the **Deploy to Heroku** button in the [readme-typing-svg repository](https://github.com/DenverCoder1/readme-typing-svg), or navigate directly to the template URL:
+
+    ```
+    https://heroku.com/deploy?template=https://github.com/DenverCoder1/readme-typing-svg/tree/main
+    ```
+  </Step>
+  <Step title="Deploy the App">
+    On the Heroku deploy page, review the pre-filled form and click **Deploy App** at the bottom. Heroku will pull the source and provision the dyno automatically.
+  </Step>
+  <Step title="Open the App Dashboard">
+    When the build finishes, click **Manage App** to open your application's Heroku dashboard.
+  </Step>
+  <Step title="Find Your Domain">
+    Navigate to **Settings → Domains** in the dashboard. Heroku assigns a subdomain in the format `your-app-name.herokuapp.com` — copy this URL.
+  </Step>
+  <Step title="Update Your Image URLs">
+    Replace `readme-typing-svg.demolab.com` with your Heroku domain in every image URL you use:
+
+    ```md
+    ![Typing SVG](https://your-app-name.herokuapp.com/?lines=Hello+World&color=36BCF7)
+    ```
+  </Step>
+</Steps>
+
+## Option 2 — PHP Server
+
+If you prefer to deploy to your own web host rather than Heroku, follow these steps:
+
+<Steps>
+  <Step title="Clone the Repository">
+    Clone the source from GitHub:
+
+    ```bash
+    git clone https://github.com/DenverCoder1/readme-typing-svg.git
+    cd readme-typing-svg
+    ```
+  </Step>
+  <Step title="Upload the src/ Directory">
+    Upload the contents of the `src/` directory to the document root (or a subdirectory) of any PHP-enabled web host — shared hosting, VPS, or a container all work.
+
+    ```
+    src/
+    ├── index.php       # Main entry point
+    └── ...             # Supporting PHP files
+    ```
+  </Step>
+  <Step title="Update Your Image URLs">
+    Point your image URLs to your host's domain:
+
+    ```md
+    ![Typing SVG](https://yourdomain.com/?lines=Hello+World&color=36BCF7)
+    ```
+
+    The query-string parameters are identical to the public service — no changes to your URL structure are required beyond swapping the hostname.
+  </Step>
+</Steps>
+
+## After Deploying
+
+Once your instance is live, replace `readme-typing-svg.demolab.com` with your own domain in all image URLs — in your README files, websites, or anywhere else you embed the SVG.
+
+<Note>
+  Self-hosting gives you direct access to the PHP source, so you can modify defaults, add custom Google Fonts that aren't otherwise cached, change animation timing constants, or wrap the service in your own caching layer — none of which are possible when using the shared demolab instance.
+</Note>
+
+<Tip>
+  For local development and contributing changes back to the project, see the [CONTRIBUTING.md](https://github.com/DenverCoder1/readme-typing-svg/blob/main/CONTRIBUTING.md) guide in the repository. It covers setting up a local PHP server and running the test suite.
+</Tip>
+
+## Troubleshooting
+
+<Accordion title="The SVG loads but shows no animation">
+  Confirm the PHP files from `src/` are being served correctly and that your host has PHP enabled. Visiting your domain directly in a browser should return a valid SVG response.
+</Accordion>
+
+<Accordion title="Google Fonts are not loading on my self-hosted instance">
+  The PHP source fetches fonts from the Google Fonts API at render time. Ensure your server has outbound HTTP access. If your host blocks external requests, you can bundle fonts locally by modifying `index.php`.
+</Accordion>
+
+<Accordion title="My Heroku dyno sleeps after 30 minutes of inactivity">
+  Free-tier Heroku dynos sleep when idle. Use a service like [UptimeRobot](https://uptimerobot.com) to ping your instance periodically, or upgrade to a paid dyno to prevent sleep.
+</Accordion>

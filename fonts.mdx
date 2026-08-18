@@ -1,0 +1,104 @@
+---
+title: "Custom Fonts in Readme Typing SVG"
+sidebarTitle: "Fonts"
+description: "Use any Google Font family in your animated SVG by passing the font name as a URL parameter. Learn how to encode font names and set size and letter spacing."
+---
+
+Readme Typing SVG supports any font family available on [Google Fonts](https://fonts.google.com), giving you full control over the typographic style of your animated SVG. This page explains how to reference font names, encode them correctly for a URL, and pair them with the `size` and `letterSpacing` parameters.
+
+---
+
+## The `font` Parameter
+
+Pass the font family name exactly as it appears on Google Fonts using the `font` query parameter.
+
+```url
+https://readme-typing-svg.demolab.com/?lines=Hello+World&font=Fira+Code
+```
+
+**Default:** `monospace`
+
+<Note>
+  The font name must match the family name shown on Google Fonts — it appears as the heading next to the font listing on [fonts.google.com](https://fonts.google.com). Casing and spacing matter.
+</Note>
+
+### URL-Encoding Font Names
+
+Multi-word font names contain spaces that must be encoded in a URL. Replace each space with `+` or `%20`:
+
+| Font Name | URL-encoded Form |
+|-----------|-----------------|
+| `Fira Code` | `Fira+Code` |
+| `Source Code Pro` | `Source+Code+Pro` |
+| `JetBrains Mono` | `JetBrains+Mono` |
+| `Roboto Mono` | `Roboto+Mono` |
+| `Ubuntu Mono` | `Ubuntu+Mono` |
+| `Inconsolata` | `Inconsolata` |
+
+Single-word font names (like `Inconsolata`) require no encoding.
+
+---
+
+## Popular Coding Fonts
+
+The table below lists well-known monospace and coding fonts from Google Fonts alongside their ready-to-use URL-encoded values.
+
+| Font Name | URL-encoded | Style |
+|-----------|-------------|-------|
+| Fira Code | `Fira+Code` | Ligature-rich monospace |
+| Source Code Pro | `Source+Code+Pro` | Clean, readable monospace |
+| JetBrains Mono | `JetBrains+Mono` | Developer-focused, tall x-height |
+| Roboto Mono | `Roboto+Mono` | Geometric monospace |
+| Ubuntu Mono | `Ubuntu+Mono` | Condensed Ubuntu system font |
+| Inconsolata | `Inconsolata` | Humanist monospace |
+
+Browse the full catalog at [fonts.google.com](https://fonts.google.com) and filter by **Monospace** or **Display** to find additional options.
+
+---
+
+## Font Size
+
+Use the `size` parameter to set the font size in pixels.
+
+```url
+https://readme-typing-svg.demolab.com/?lines=Hello+World&font=Fira+Code&size=24
+```
+
+**Default:** `20`
+
+Increase `height` alongside `size` if you enlarge the text, so the characters are not clipped by the canvas boundary.
+
+---
+
+## Letter Spacing
+
+The `letterSpacing` parameter accepts any valid CSS [`letter-spacing`](https://developer.mozilla.org/en-US/docs/Web/CSS/letter-spacing) value to control the space between characters.
+
+```url
+https://readme-typing-svg.demolab.com/?lines=Hello+World&font=Fira+Code&letterSpacing=2px
+```
+
+**Default:** `normal`
+
+Common values include:
+
+| Value | Effect |
+|-------|--------|
+| `normal` | Browser/font default |
+| `2px` | Slightly wider tracking |
+| `0.1em` | Proportional to font size |
+| `-1px` | Tighter tracking |
+
+---
+
+## Full Typography Example
+
+The following URL combines `font`, `size`, and `letterSpacing` for a styled result:
+
+```url
+https://readme-typing-svg.demolab.com/?lines=Typing+in+style;Clean+%26+minimal&font=JetBrains+Mono&size=22&letterSpacing=0.05em&color=36BCF7&width=500&center=true&vCenter=true
+```
+
+<Tip>
+  Use the [demo site](https://readme-typing-svg.demolab.com/demo/) to preview different fonts interactively before embedding the URL in your README.
+</Tip>

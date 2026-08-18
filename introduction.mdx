@@ -1,0 +1,65 @@
+---
+title: "Readme Typing SVG: Animated Text for Any README"
+sidebarTitle: "Introduction"
+description: "Readme Typing SVG generates animated SVGs that simulate typing and deleting text, embeddable in any GitHub profile README or website via a simple URL."
+---
+
+Readme Typing SVG is a hosted PHP service that returns a lightweight SVG image with pure CSS animation — simulating a typewriter that types and deletes lines of text. Because it's a plain image URL, it embeds anywhere an `<img>` tag or Markdown image is supported, with no JavaScript required on the reader's side.
+
+## How it works
+
+When a browser or GitHub renderer loads the SVG URL, the PHP service constructs an SVG file containing your text and a CSS keyframe animation. The animation runs entirely inside the image itself, so it works in GitHub READMEs, wikis, and any static site that can render images.
+
+Every aspect of the output — text content, font, size, color, speed, and layout — is controlled through URL query parameters. No account, no API key, and no installation is needed.
+
+## Where it's used
+
+- **GitHub profile READMEs** — the most common use case; greet visitors with animated text on your profile page
+- **Repository READMEs** — add a dynamic header to a project's landing page
+- **Personal websites and portfolios** — embed the SVG in any HTML page as a standard `<img>` element
+- **Documentation sites** — use it as a visual banner or section header
+
+## Embedding the SVG
+
+There are two ways to add the animated SVG to any page.
+
+### Markdown syntax
+
+Use standard Markdown image syntax. Wrapping it in a link is optional but recommended so visitors can reach the demo site.
+
+```md
+[![Typing SVG](https://readme-typing-svg.demolab.com/?lines=First+line+of+text;Second+line+of+text)](https://git.io/typing-svg)
+```
+
+### HTML syntax
+
+Use an `<img>` tag when you need finer control over layout, or when Markdown image syntax isn't available.
+
+```html
+<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com/?lines=First+line+of+text;Second+line+of+text"/></a>
+```
+
+<Note>
+  GitHub sanitizes most HTML in READMEs but fully supports `<img>` and `<a>` tags, so both embed methods above render correctly on GitHub.
+</Note>
+
+## Key capabilities
+
+<CardGroup cols={2}>
+  <Card title="All URL Parameters" icon="sliders" href="/options">
+    Browse every query parameter — text, color, size, timing, layout, and more — with types, defaults, and examples.
+  </Card>
+  <Card title="Custom Fonts" icon="font" href="/fonts">
+    Use any Google Fonts family by name. Learn how font loading works inside the SVG and which fonts render most reliably.
+  </Card>
+  <Card title="Dark & Light Mode" icon="circle-half-stroke" href="/dark-light-mode">
+    Serve different SVG colors depending on the viewer's color scheme using GitHub's picture/source element technique.
+  </Card>
+  <Card title="Self-Hosting" icon="server" href="/self-hosting">
+    Run the PHP service on your own infrastructure for full control over availability, caching, and customization.
+  </Card>
+</CardGroup>
+
+## Live demo site
+
+Before editing a URL by hand, try the visual builder at [readme-typing-svg.demolab.com/demo](https://readme-typing-svg.demolab.com/demo/). It provides a real-time preview, lets you tweak every parameter with form controls, and generates the finished Markdown and HTML snippets ready to copy.

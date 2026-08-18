@@ -1,0 +1,97 @@
+---
+title: "Using the Live Demo Site to Build Your SVG URL"
+sidebarTitle: "Demo Site"
+description: "The Readme Typing SVG demo site lets you visually configure your animated SVG with a live preview and generates the Markdown and HTML embed code for you."
+---
+
+The Readme Typing SVG demo site at [readme-typing-svg.demolab.com/demo](https://readme-typing-svg.demolab.com/demo/) is a browser-based visual builder. It renders a live preview of your animated SVG as you adjust settings, and generates the complete Markdown and HTML embed snippets when you're ready to copy.
+
+<Tip>
+  Use the demo site before hand-crafting URLs manually. It's faster, prevents typos in parameter names, and shows you exactly what the animation will look like before you commit anything to a README.
+</Tip>
+
+## What you can configure
+
+The demo site exposes every supported parameter through labeled form controls. Changes apply instantly to the preview.
+
+### Text lines
+
+Add one or more lines of text using the **+** button. Each line becomes one entry in the `lines` parameter. The animation will type each line in sequence, delete it, then move to the next — cycling back to the first line when `repeat` is enabled.
+
+Remove a line by clicking the **×** button next to it.
+
+### Typography
+
+<AccordionGroup>
+  <Accordion title="Font family">
+    Enter any [Google Fonts](https://fonts.google.com) family name in the font field — for example `Fira Code`, `Roboto`, or `Pacifico`. The demo preview loads the font from Google Fonts so you see an accurate result. See [Custom Fonts](/fonts) for details on how font loading works inside the SVG.
+  </Accordion>
+  <Accordion title="Font size">
+    Set the font size in pixels using the **Size** field. The default is `20`. Increase this when you also increase the SVG `height` to keep text vertically centered.
+  </Accordion>
+  <Accordion title="Font weight">
+    Choose a weight (e.g., `400` for regular, `700` for bold) from the **Weight** selector. Not all Google Fonts support every weight — check the font's page on Google Fonts if a weight appears identical to another.
+  </Accordion>
+  <Accordion title="Letter spacing">
+    Enter any valid CSS `letter-spacing` value in the **Letter Spacing** field, such as `2px` or `0.1em`. Defaults to `normal`.
+  </Accordion>
+</AccordionGroup>
+
+### Timing
+
+| Control | Parameter | Description |
+|---------|-----------|-------------|
+| **Duration** | `duration` | Milliseconds to type a single line. Default `5000`. |
+| **Pause** | `pause` | Milliseconds to hold a fully typed line before deleting. Default `0`. |
+
+### Layout toggles
+
+- **Center** — horizontally centers the text within the SVG (`center=true`)
+- **Vertical Center** — vertically centers the text within the SVG (`vCenter=true`)
+- **Multiline** — wraps all lines simultaneously instead of typing one at a time (`multiline=true`)
+- **Repeat** — loops the animation back to the first line after the last (`repeat=true`; on by default)
+- **Random** — cycles through lines in random order
+
+### Colors
+
+Use the color pickers or enter hex values directly.
+
+- **Color** — text color, hex without `#` (e.g., `36BCF7`)
+- **Background** — background fill color, hex with optional alpha channel (e.g., `00000000` for fully transparent)
+
+<Note>
+  Transparent backgrounds are the default. If you're embedding on a page with a dark background, set a contrasting text color — or use the dark/light mode technique described in [Dark & Light Mode](/dark-light-mode).
+</Note>
+
+### Dimensions
+
+- **Width** — SVG width in pixels (default `400`). Increase this if your longest line of text is being clipped.
+- **Height** — SVG height in pixels (default `50`). Increase when using a larger font size.
+
+### Border preview
+
+Toggle the **Show Border** option to display a thin outline around the SVG boundary in the preview. This makes it easy to check alignment and confirm that no text is cut off at the edges. The border is only visible in the demo — it does not appear in the final SVG.
+
+## Copying your result
+
+Once the preview looks right, use the buttons at the bottom of the demo page:
+
+- **Copy Permalink** — copies the raw SVG URL with all your parameters encoded. Useful for sharing or bookmarking your configuration.
+- **Copy Markdown** — copies a Markdown image snippet, optionally wrapped in a link, ready to paste into a `README.md`.
+- **Copy HTML** — copies an `<img>` tag (optionally inside an `<a>` tag) for use in HTML pages.
+
+```md
+<!-- Example of the Markdown snippet the demo generates -->
+[![Typing SVG](https://readme-typing-svg.demolab.com/?lines=Hello+World;Welcome+to+my+profile&font=Fira+Code&color=36BCF7&center=true&width=440&height=60)](https://git.io/typing-svg)
+```
+
+```html
+<!-- Example of the HTML snippet the demo generates -->
+<a href="https://git.io/typing-svg">
+  <img src="https://readme-typing-svg.demolab.com/?lines=Hello+World;Welcome+to+my+profile&font=Fira+Code&color=36BCF7&center=true&width=440&height=60"/>
+</a>
+```
+
+## Next steps
+
+For a complete description of every parameter the demo site exposes — including types, defaults, and edge-case behavior — see the [All URL Parameters](/options) reference page.

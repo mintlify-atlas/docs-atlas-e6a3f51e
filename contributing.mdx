@@ -1,0 +1,104 @@
+---
+title: "Contributing to Readme Typing SVG"
+sidebarTitle: "Contributing"
+description: "Learn how to report bugs, suggest features, submit pull requests, and run the Readme Typing SVG service locally for development and testing."
+---
+
+Readme Typing SVG welcomes contributions of all kinds — bug reports, feature suggestions, documentation improvements, and code changes. This page explains how to get involved and how to set up a local development environment for testing your changes.
+
+## Reporting Issues
+
+If you encounter a bug or unexpected behavior, open an issue on GitHub:
+
+**[github.com/DenverCoder1/readme-typing-svg/issues](https://github.com/DenverCoder1/readme-typing-svg/issues)**
+
+To help maintainers reproduce and fix the problem quickly, include the following in your report:
+
+- A clear description of the problem
+- The **full URL** that reproduces the issue (you can copy it directly from your browser or README)
+- Your expected behavior versus what actually happened
+- Screenshots or GIFs if the issue is visual
+
+## Submitting Pull Requests
+
+Code contributions are reviewed and merged via GitHub pull requests.
+
+<Note>
+  Always test your changes locally before opening a pull request. Submissions that have not been verified against a running local instance are likely to require additional revision cycles.
+</Note>
+
+Before contributing code, read the full contribution guide in the repository:
+
+**[CONTRIBUTING.md](https://github.com/DenverCoder1/readme-typing-svg/blob/main/CONTRIBUTING.md)**
+
+It covers branching conventions, commit message style, and the review process. The steps below summarize the local setup.
+
+### Local Development Setup
+
+<Steps>
+  <Step title="Clone the repository">
+    ```bash
+    git clone https://github.com/DenverCoder1/readme-typing-svg.git
+    cd readme-typing-svg
+    ```
+  </Step>
+
+  <Step title="Install PHP">
+    PHP is required to run the service locally. Install it via your system package manager or download it from [php.net](https://www.php.net/downloads).
+
+    Verify your installation:
+
+    ```bash
+    php --version
+    ```
+  </Step>
+
+  <Step title="Explore the source files">
+    The project is organized as follows:
+
+    | Directory / File | Purpose |
+    |-----------------|---------|
+    | `src/` | Core PHP source files for SVG generation |
+    | `tests/` | Test suite for verifying SVG output |
+    | `CONTRIBUTING.md` | Full contribution guidelines |
+    | `CODE_OF_CONDUCT.md` | Project code of conduct |
+  </Step>
+
+  <Step title="Run the tests">
+    Before submitting a pull request, run the existing test suite to confirm nothing is broken:
+
+    ```bash
+    php -r "require 'tests/run_tests.php';"
+    ```
+
+    Add new tests when your change introduces new behavior or fixes a regression.
+  </Step>
+</Steps>
+
+## Add Your Profile to the Showcase
+
+If you are using Readme Typing SVG on your GitHub profile, you can add yourself to the community showcase. Post in the dedicated issue thread:
+
+**[Issue #21 — Share your profile](https://github.com/DenverCoder1/readme-typing-svg/issues/21)**
+
+Include your GitHub username and a link to your profile README so others can see how you are using the SVG.
+
+## Code of Conduct
+
+This project follows a standard code of conduct to ensure a welcoming and respectful environment for all contributors. Please review [`CODE_OF_CONDUCT.md`](https://github.com/DenverCoder1/readme-typing-svg/blob/main/CODE_OF_CONDUCT.md) before participating in any discussions or submitting contributions.
+
+## Support the Project
+
+If you find Readme Typing SVG useful and want to support ongoing development:
+
+<CardGroup cols={3}>
+  <Card title="GitHub Sponsors" icon="heart" href="https://github.com/sponsors/DenverCoder1">
+    Sponsor the maintainer directly through GitHub's sponsorship program.
+  </Card>
+  <Card title="Ko-fi" icon="mug-hot" href="https://ko-fi.com/jlawrence">
+    Buy the maintainer a coffee on Ko-fi to show your appreciation.
+  </Card>
+  <Card title="Discord Community" icon="discord" href="https://discord.gg/fPrdqh3Zfu">
+    Join the Discord server to ask questions, share your profile, and connect with other users.
+  </Card>
+</CardGroup>

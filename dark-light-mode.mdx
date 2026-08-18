@@ -1,0 +1,105 @@
+---
+title: "Dark Mode and Light Mode SVGs for GitHub READMEs"
+sidebarTitle: "Dark & Light Mode"
+description: "Serve different Readme Typing SVG images for dark and light GitHub themes using the HTML picture element and prefers-color-scheme media queries."
+---
+
+GitHub added support for theme-aware images in May 2022, letting you display a different image depending on whether the viewer has selected a dark or light interface theme. Readme Typing SVG can take full advantage of this by generating two separate SVG URLs — one optimised for dark backgrounds, one for light — and serving them via an HTML `<picture>` element.
+
+---
+
+## How It Works
+
+The HTML `<picture>` element accepts one or more `<source>` tags, each with a `media` attribute that targets a CSS media query. When a user's system or GitHub preference matches the media query, that source is used. The `<img>` tag at the end acts as the fallback for browsers or renderers that don't support `<picture>`, and also serves as the **light-mode default**.
+
+```
+<picture>
+  └── <source media="(prefers-color-scheme: dark)">   ← dark-mode SVG
+  └── <img>                                            ← light-mode fallback SVG
+</picture>
+```
+
+<Note>
+  Theme-aware images require GitHub's theme-aware image support, which is available on github.com. This feature may not work on all Markdown renderers or third-party GitHub README previews.
+</Note>
+
+---
+
+## HTML Example
+
+Place the following HTML directly in your `README.md` file. Markdown image syntax (`![]()`) does not support `<picture>` elements, so raw HTML is required here.
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com/?lines=You+are+using+dark+mode&color=FFFFFF" />
+  <img src="https://readme-typing-svg.demolab.com/?lines=You+are+using+light+mode&color=000000" />
+</picture>
+```
+
+<Warning>
+  Standard Markdown image syntax (`![alt](url)`) does **not** support the `<picture>` element. You must write the full HTML block in your README to enable dark/light mode switching.
+</Warning>
+
+---
+
+## Color Recommendations
+
+Choose text colors that provide strong contrast against GitHub's background for each theme:
+
+| Theme | Recommended `color` | Example value |
+|-------|---------------------|---------------|
+| Dark mode | Light or white text | `FFFFFF`, `36BCF7`, `A0D8EF` |
+| Light mode | Dark or black text | `000000`, `1a1a1a`, `24292F` |
+
+### Transparent Backgrounds
+
+Leave the `background` parameter unset (or keep the default `00000000`) so the SVG canvas is fully transparent. This ensures the image blends naturally into both GitHub's dark and light page backgrounds without any visible box or border.
+
+---
+
+## Step-by-Step
+
+<Steps>
+  <Step title="Generate your dark-mode URL">
+    Open the [demo site](https://readme-typing-svg.demolab.com/demo/), configure your text and animation settings, and set `color` to a light value (e.g. `FFFFFF`). Copy the resulting URL.
+  </Step>
+  <Step title="Generate your light-mode URL">
+    Return to the demo site, keep the same settings, and change `color` to a dark value (e.g. `000000`). Copy this second URL.
+  </Step>
+  <Step title="Combine them in a picture block">
+    Paste both URLs into the HTML template below, placing the dark-mode URL in `srcset` and the light-mode URL in `src`.
+
+    ```html
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="DARK_MODE_URL" />
+      <img src="LIGHT_MODE_URL" />
+    </picture>
+    ```
+  </Step>
+  <Step title="Commit and preview">
+    Commit the change to your repository and view your profile README on github.com. Toggle between dark and light mode in your GitHub settings to verify both variants display correctly.
+  </Step>
+</Steps>
+
+---
+
+## Full Example With Additional Parameters
+
+The example below includes alignment, font, and sizing options alongside the theme-specific colors:
+
+```html
+<picture>
+  <source
+    media="(prefers-color-scheme: dark)"
+    srcset="https://readme-typing-svg.demolab.com/?lines=Hello+from+the+dark+side;Welcome+to+my+profile&color=FFFFFF&font=Fira+Code&center=true&vCenter=true&width=500&height=60"
+  />
+  <img
+    src="https://readme-typing-svg.demolab.com/?lines=Hello+from+the+light+side;Welcome+to+my+profile&color=000000&font=Fira+Code&center=true&vCenter=true&width=500&height=60"
+    alt="Readme Typing SVG"
+  />
+</picture>
+```
+
+<Tip>
+  Add a descriptive `alt` attribute to the `<img>` tag for accessibility. Screen readers will announce this text instead of trying to interpret the SVG animation.
+</Tip>

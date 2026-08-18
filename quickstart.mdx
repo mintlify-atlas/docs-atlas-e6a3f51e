@@ -1,47 +1,89 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: "Get Started with Readme Typing SVG in Minutes"
+sidebarTitle: "Quickstart"
+description: "Learn how to add a customized animated typing SVG to your GitHub profile README in three steps — no installation or account required."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
+Readme Typing SVG is a fully hosted service — there is nothing to install, no account to create, and no API key to manage. Adding an animated typing banner to your GitHub profile README takes just a few minutes.
 
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
-
-## Prerequisites
-
-Before you begin, you must have:
-
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
-
-## Get started
+## Add an animated SVG to your README
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
+  <Step title="Preview in the demo site">
+    Open [readme-typing-svg.demolab.com/demo](https://readme-typing-svg.demolab.com/demo/) in your browser. The demo site is a visual builder with a live preview that updates as you change options — it's the fastest way to experiment before committing anything to your README.
 
-    ```bash
-    npm install your-package
-    ```
+    If you prefer to build the URL by hand, continue to the next step.
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
 
-    ```bash
-    your-cli init
+  <Step title="Compose your URL">
+    Start with the base endpoint and add a `lines` parameter containing your text. Separate spaces with `+` or `%20`, and separate multiple lines with `;`.
+
+    ```text
+    https://readme-typing-svg.demolab.com/?lines=Your+Text+Here
     ```
+
+    For multiple lines that the animation will cycle through:
+
+    ```text
+    https://readme-typing-svg.demolab.com/?lines=First+line;Second+line;Third+line
+    ```
+
+    <Note>
+      The `lines` parameter is the only required parameter. Every other parameter has a sensible default and is optional.
+    </Note>
   </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
 
-    ```bash
-    your-cli start
+  <Step title="Add optional parameters">
+    Append additional query parameters with `&` to customize the appearance and timing. Here is a real example using a custom font, a specific color, centered alignment, and explicit dimensions:
+
+    ```text
+    https://readme-typing-svg.demolab.com/?lines=Engineer+%C2%B7+Builder;TypeScript+%C2%B7+Python&font=Fira+Code&color=36BCF7&center=true&width=440&height=60
     ```
+
+    Common parameters to start with:
+
+    | Parameter | Example value | What it does |
+    |-----------|--------------|--------------|
+    | `font` | `Fira+Code` | Use any Google Font family |
+    | `color` | `36BCF7` | Text color as a hex code (no `#`) |
+    | `center` | `true` | Horizontally center the text |
+    | `width` | `440` | SVG width in pixels |
+    | `height` | `60` | SVG height in pixels |
+    | `pause` | `1000` | Milliseconds to pause after each line |
+
+    <Tip>
+      If your text appears cut off on the right side, increase the `width` value until the longest line fits comfortably. There is no automatic word-wrap unless you enable `multiline=true`.
+    </Tip>
+
+    See [All URL Parameters](/options) for the complete reference.
+  </Step>
+
+  <Step title="Copy the snippet into your README">
+    Paste either the Markdown or HTML version of the embed code into your `README.md` file.
+
+    <CodeGroup>
+      ```md Markdown
+      [![Typing SVG](https://readme-typing-svg.demolab.com/?lines=Engineer+%C2%B7+Builder;TypeScript+%C2%B7+Python&font=Fira+Code&color=36BCF7&center=true&width=440&height=60)](https://git.io/typing-svg)
+      ```
+
+      ```html HTML
+      <a href="https://git.io/typing-svg">
+        <img src="https://readme-typing-svg.demolab.com/?lines=Engineer+%C2%B7+Builder;TypeScript+%C2%B7+Python&font=Fira+Code&color=36BCF7&center=true&width=440&height=60"/>
+      </a>
+      ```
+    </CodeGroup>
+
+    Commit and push your `README.md`. GitHub will load the SVG and render the animation for every visitor to your profile.
   </Step>
 </Steps>
 
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+## Next steps
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Tip>
+<CardGroup cols={2}>
+  <Card title="All URL Parameters" icon="sliders" href="/options">
+    Full reference for every supported query parameter, including types, defaults, and detailed descriptions.
+  </Card>
+  <Card title="Demo Site" icon="wand-magic-sparkles" href="/demo-site">
+    Learn how to get the most out of the visual builder to configure and copy your final embed code.
+  </Card>
+</CardGroup>

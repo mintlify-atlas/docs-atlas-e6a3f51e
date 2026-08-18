@@ -1,0 +1,101 @@
+---
+title: "Multiline Mode: Display All Text Lines at Once"
+sidebarTitle: "Multiline"
+description: "Use Readme Typing SVG multiline mode to type text across multiple stacked lines instead of retyping each sentence on a single line."
+---
+
+Readme Typing SVG's multiline mode changes how the `lines` parameter is rendered: instead of erasing and retyping each entry on a single line, every entry is typed on a new line stacked below the previous one, building up a block of text from top to bottom. This page explains when to use multiline mode, how to enable it, and how to size the SVG correctly.
+
+## Single-Line vs. Multiline Mode
+
+<Tabs>
+  <Tab title="Single-Line (default)">
+    Each entry in `lines` is typed, paused, then deleted before the next entry begins — all on the same line. This is ideal for cycling through roles, taglines, or skills:
+
+    ```
+    https://readme-typing-svg.demolab.com/?lines=Software+Engineer;Open+Source+Contributor;Coffee+Enthusiast
+    ```
+
+    Use single-line mode when you want to **rotate** through a list of short phrases.
+  </Tab>
+  <Tab title="Multiline">
+    Each entry in `lines` is typed on a new line directly below the previous one, building up a visible block of text. This suits code snippets, bullet lists, or any content where all lines should be visible simultaneously:
+
+    ```
+    https://readme-typing-svg.demolab.com/?lines=const+name+%3D+%22Alice%22;const+role+%3D+%22Engineer%22;console.log(name%2C+role);&multiline=true&font=Fira+Code&width=400&height=100
+    ```
+
+    Use multiline mode when you want to **build up** a block of text line by line.
+  </Tab>
+</Tabs>
+
+## Enabling Multiline Mode
+
+Add `multiline=true` to your URL query string:
+
+<ParamField query="multiline" type="boolean" default="false">
+  When `true`, each semicolon-separated entry in `lines` is typed on a new stacked line rather than replacing the previous line. All typed lines remain visible on the canvas.
+</ParamField>
+
+## Sizing the SVG Height
+
+With multiline mode enabled, all lines stack vertically inside the SVG canvas. The default `height=50` will only fit one line — you must increase it to accommodate your full text block.
+
+A useful starting formula:
+
+```
+height = number_of_lines × 30
+```
+
+Then adjust upward or downward based on your `size` (font size) and preferred line spacing. For example, three lines at the default font size works well at `height=100`.
+
+<Tip>
+  Always increase `height` when using multiline mode. If the canvas is too short, lower lines will be clipped and invisible. Start with `height = lines × 30` and fine-tune from there.
+</Tip>
+
+## Example: Code Snippet Block
+
+The URL below renders three JavaScript lines stacked in a monospaced font:
+
+```
+https://readme-typing-svg.demolab.com/?lines=const+name+%3D+%22Alice%22;const+role+%3D+%22Engineer%22;console.log(name%2C+role);&multiline=true&font=Fira+Code&width=400&height=100
+```
+
+Embed it in your Markdown README with a standard image link:
+
+```md
+[![Typing SVG](https://readme-typing-svg.demolab.com/?lines=const+name+%3D+%22Alice%22;const+role+%3D+%22Engineer%22;&multiline=true&font=Fira+Code&width=400&height=80)](https://git.io/typing-svg)
+```
+
+## Controlling Repeat Behaviour
+
+<ParamField query="repeat" type="boolean" default="true">
+  When `true` (the default), the entire multiline block is retyped from the first line after the last line finishes. Set to `false` to type the block once and stop.
+</ParamField>
+
+<Tabs>
+  <Tab title="repeat=true (default)">
+    After all lines are typed, the animation loops back and retypes the full block from line one. Good for animated intros that play on every page load.
+
+    ```
+    ?lines=Line+One;Line+Two;Line+Three&multiline=true&height=100&repeat=true
+    ```
+  </Tab>
+  <Tab title="repeat=false">
+    The animation types each line once and then halts on the completed block. Useful when you want a static-looking result after the initial animation plays.
+
+    ```
+    ?lines=Line+One;Line+Two;Line+Three&multiline=true&height=100&repeat=false
+    ```
+  </Tab>
+</Tabs>
+
+## Parameter Quick Reference
+
+| Parameter | Recommended Value | Notes |
+|-----------|-------------------|-------|
+| `multiline` | `true` | Enables stacked line rendering |
+| `height` | `lines × 30` | Increase to fit all stacked lines |
+| `width` | `400`+ | Widen to fit longer lines without wrapping |
+| `font` | `Fira+Code` | Monospaced fonts suit code-style multiline blocks |
+| `repeat` | `false` | Type the block once and stop; `true` to loop |

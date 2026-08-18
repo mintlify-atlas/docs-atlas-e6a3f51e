@@ -1,0 +1,128 @@
+---
+title: "Frequently Asked Questions — Readme Typing SVG"
+sidebarTitle: "FAQ"
+description: "Answers to common questions about embedding, text cutoff, centering, multiline spaces, dark mode, and creating a GitHub profile README."
+---
+
+This page answers the most common questions developers have when integrating Readme Typing SVG into GitHub profile READMEs, websites, and other platforms.
+
+<AccordionGroup>
+
+  <Accordion title="How do I include Readme Typing SVG in my README?">
+    There are two ways to embed the animated SVG — using Markdown or using HTML.
+
+    **Markdown**
+
+    ```markdown
+    [![Typing SVG](https://readme-typing-svg.demolab.com/?lines=First+line;Second+line)](https://git.io/typing-svg)
+    ```
+
+    **HTML**
+
+    ```html
+    <a href="https://git.io/typing-svg">
+      <img src="https://readme-typing-svg.demolab.com/?lines=First+line;Second+line"/>
+    </a>
+    ```
+
+    Both approaches render the animated SVG inline. Use the HTML form when you need additional control over alignment or layout (for example, centering the image on the page).
+  </Accordion>
+
+  <Accordion title="The text is getting cut off — how do I fix it?">
+    The SVG has a fixed canvas width, and any text that extends beyond the `width` value is clipped. Increase the `width` parameter until your text fits comfortably:
+
+    ```
+    https://readme-typing-svg.demolab.com/?lines=Your+long+line+here&width=460
+    ```
+
+    <Tip>
+      Open the [demo site](https://readme-typing-svg.demolab.com/demo/) and enable the **border toggle** to see a visible boundary around the canvas. This makes it easy to confirm that all your text stays within bounds before copying the final URL.
+    </Tip>
+  </Accordion>
+
+  <Accordion title="How do I center the image on the page?">
+    GitHub's Markdown renderer does not support the `align` attribute on standard Markdown image syntax. To center the image, you must use HTML and wrap it in an alignment element:
+
+    ```html
+    <p align="center">
+      <a href="https://git.io/typing-svg">
+        <img src="https://readme-typing-svg.demolab.com/?lines=Hello+World&center=true"/>
+      </a>
+    </p>
+    ```
+
+    Two things are needed together:
+    - The `<p align="center">` (or `<div align="center">`) wrapper centers the image **on the page**.
+    - The `center=true` URL parameter centers the text **within the SVG canvas**.
+  </Accordion>
+
+  <Accordion title="How do I add multiple spaces in the middle of a line?">
+    SVG and XML — like HTML — collapse consecutive whitespace characters into a single space. Encoding extra spaces with `+` or `%20` will not preserve them.
+
+    **Workaround:** use alternate whitespace characters that are not collapsed, such as the **en-space** or **hair space**. You can copy these directly from [qwerty.dev/whitespace](https://qwerty.dev/whitespace) and paste them into your `lines` parameter:
+
+    ```
+    https://readme-typing-svg.demolab.com/?lines=Word1&nbsp;&nbsp;&nbsp;Word2
+    ```
+
+    Because these are non-standard Unicode whitespace characters rather than plain ASCII spaces, the SVG renderer preserves them as written.
+  </Accordion>
+
+  <Accordion title="How do I make different SVGs for dark mode and light mode?">
+    Use the HTML `<picture>` element with a `prefers-color-scheme` media query. Place the dark-theme SVG URL in a `<source>` element and the light-theme URL as the `<img>` fallback:
+
+    ```html
+    <picture>
+      <source
+        media="(prefers-color-scheme: dark)"
+        srcset="https://readme-typing-svg.demolab.com/?lines=Dark+Mode&color=FFFFFF"
+      />
+      <img
+        src="https://readme-typing-svg.demolab.com/?lines=Light+Mode&color=000000"
+        alt="Typing SVG"
+      />
+    </picture>
+    ```
+
+    The browser (or GitHub's renderer) automatically serves the appropriate variant based on the viewer's system theme. For a full walkthrough, see the [Dark & Light Mode guide](/dark-light-mode).
+  </Accordion>
+
+  <Accordion title="How do I create a GitHub profile README?">
+    GitHub displays a special README on your profile page when you create a repository whose name matches your GitHub username exactly.
+
+    <Steps>
+      <Step title="Create the repository">
+        Go to [github.com/new](https://github.com/new) and create a new **public** repository named exactly the same as your GitHub username (e.g., `username/username`).
+      </Step>
+      <Step title="Add a README">
+        Initialize the repository with a `README.md` file, or create one manually and push it.
+      </Step>
+      <Step title="Embed the SVG">
+        Add your Readme Typing SVG URL to the `README.md`. GitHub will automatically render it on your public profile page.
+      </Step>
+    </Steps>
+  </Accordion>
+
+  <Accordion title="Can I use this on sites other than GitHub?">
+    Yes. The endpoint at `https://readme-typing-svg.demolab.com/` returns a standard SVG file, so it works in any context that supports `<img>` tags pointing to SVG content:
+
+    - **GitLab** and **Bitbucket** READMEs
+    - **Personal websites** and portfolios
+    - **Documentation sites** (including Mintlify, Docusaurus, etc.)
+    - Any platform that renders SVG images via a URL
+
+    Simply use the URL as the `src` of an `<img>` tag or as the image URL in Markdown syntax.
+  </Accordion>
+
+  <Accordion title="Does the animation work everywhere?">
+    The animation is powered entirely by CSS embedded inside the SVG — no JavaScript is required. This means it works in:
+
+    - **Web browsers** (all modern browsers support CSS-animated SVGs)
+    - **GitHub's Markdown renderer** (fully supported)
+
+    <Note>
+      Some Markdown renderers — such as the npm package README viewer — strip CSS animations from SVGs for security reasons. If you notice a static image on a non-GitHub platform, this is the likely cause. GitHub itself fully supports the animation.
+    </Note>
+  </Accordion>
+
+</AccordionGroup>

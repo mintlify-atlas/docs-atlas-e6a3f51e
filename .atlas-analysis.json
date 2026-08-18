@@ -1,0 +1,79 @@
+{
+  "projectType": "api-service",
+  "projectName": "Readme Typing SVG",
+  "projectDescription": "A dynamically generated, customizable SVG service that produces animated typing and deleting text effects for GitHub profile READMEs, repositories, and websites.",
+  "theme": "luma",
+  "primaryColor": "#2196f3",
+  "lightColor": null,
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "demo-site"
+            ]
+          },
+          {
+            "group": "Customization",
+            "pages": [
+              "options",
+              "fonts",
+              "dark-light-mode"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "centering",
+              "multiline",
+              "self-hosting"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "faq",
+              "contributing"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Animated typing and deleting SVG text effects",
+    "Fully customizable via URL query parameters",
+    "Supports any Google Font family",
+    "Configurable colors, sizes, speed, and pause durations",
+    "Center and vertical alignment options",
+    "Multiline text wrapping mode",
+    "Dark mode and light mode theming via GitHub picture elements",
+    "Self-hostable on Heroku or any PHP server",
+    "Live demo site with real-time preview and permalink generation",
+    "Looping and non-looping animation modes"
+  ],
+  "publicApiSurface": [
+    "GET https://readme-typing-svg.demolab.com/?lines=...",
+    "lines — semicolon-separated text lines to animate",
+    "height — SVG height in pixels (default: 50)",
+    "width — SVG width in pixels (default: 400)",
+    "size — font size in pixels (default: 20)",
+    "font — Google Font family (default: monospace)",
+    "color — text hex color without # (default: 36BCF7)",
+    "background — background hex color without # (default: 00000000)",
+    "center — horizontally center text (default: false)",
+    "vCenter — vertically center text (default: false)",
+    "multiline — wrap lines instead of retyping (default: false)",
+    "duration — ms to print a single line (default: 5000)",
+    "pause — ms pause between lines (default: 0)",
+    "repeat — loop animation (default: true)",
+    "separator — custom line separator (default: ;)",
+    "letterSpacing — CSS letter-spacing value (default: normal)"
+  ]
+}

@@ -1,0 +1,134 @@
+---
+title: "URL Parameter Reference for Readme Typing SVG"
+sidebarTitle: "Options"
+description: "Complete reference for all Readme Typing SVG query parameters: text content, dimensions, typography, colors, animation timing, alignment, and behavior."
+---
+
+Readme Typing SVG exposes a single GET endpoint that generates an animated typing SVG. Every configuration option is passed as a URL query parameter — no authentication, no request body, no SDK required. Simply construct a URL with the parameters you need and embed the result anywhere an image is accepted.
+
+## Endpoint
+
+```
+GET https://readme-typing-svg.demolab.com/
+```
+
+<Tip>
+  Use the [demo site](https://readme-typing-svg.demolab.com/demo/) to visually configure your SVG and copy the generated URL directly.
+</Tip>
+
+---
+
+## Text Content
+
+<ParamField query="lines" type="string" required>
+  Semicolon-separated list of text lines to cycle through. Use `+` or `%20` to represent spaces within a line. The separator character can be changed with the `separator` parameter.
+
+  **Example:** `lines=Hello+World;This+is+line+two;And+line+three`
+</ParamField>
+
+<ParamField query="separator" type="string" default=";">
+  Custom character used to split the `lines` value into individual lines. Useful when your text contains semicolons.
+
+  **Example:** `separator=|&lines=Hello+World|Line+Two`
+</ParamField>
+
+---
+
+## Dimensions
+
+<ParamField query="width" type="integer" default="400">
+  Width of the generated SVG in pixels. Set this wide enough to accommodate your longest line of text; if the value is too small, text may be clipped.
+</ParamField>
+
+<ParamField query="height" type="integer" default="50">
+  Height of the generated SVG in pixels.
+</ParamField>
+
+---
+
+## Typography
+
+<ParamField query="font" type="string" default="monospace">
+  Font family to use for the animated text. Accepts any Google Font family name. Multi-word names must be URL-encoded (e.g. `Fira+Code`, `Roboto+Mono`). See [Fonts](/fonts) for a full guide and popular font table.
+</ParamField>
+
+<ParamField query="size" type="integer" default="20">
+  Font size in pixels.
+</ParamField>
+
+<ParamField query="letterSpacing" type="string" default="normal">
+  Any valid CSS [`letter-spacing`](https://developer.mozilla.org/en-US/docs/Web/CSS/letter-spacing) value, such as `normal`, `2px`, `0.1em`, or `-1px`.
+</ParamField>
+
+---
+
+## Colors
+
+<Note>
+  The `color` and `background` values must be plain hex strings — do **not** include a `#` prefix. For example, use `color=36BCF7`, not `color=%2336BCF7`.
+</Note>
+
+<ParamField query="color" type="string" default="36BCF7">
+  Text color as a hex string without the `#` prefix. Supports 3-digit (`FFF`), 6-digit (`FFFFFF`), and 8-digit (`FFFFFFFF`) hex values.
+</ParamField>
+
+<ParamField query="background" type="string" default="00000000">
+  Background fill color as a hex string without the `#` prefix. The last two hex digits control opacity: `FF` is fully opaque, `00` is fully transparent. The default value (`00000000`) is a fully transparent background.
+</ParamField>
+
+---
+
+## Alignment
+
+<ParamField query="center" type="boolean" default="false">
+  When `true`, the text is horizontally centered within the SVG canvas.
+</ParamField>
+
+<ParamField query="vCenter" type="boolean" default="false">
+  When `true`, the text is vertically centered within the SVG canvas.
+</ParamField>
+
+---
+
+## Animation Behavior
+
+<ParamField query="duration" type="integer" default="5000">
+  Time in milliseconds to fully type out a single line. Increase this value for a slower, more deliberate typing effect.
+</ParamField>
+
+<ParamField query="pause" type="integer" default="0">
+  Time in milliseconds to pause after a line has been fully typed before the delete animation begins.
+</ParamField>
+
+<ParamField query="repeat" type="boolean" default="true">
+  When `true`, the animation loops back to the first line after the last line finishes. Set to `false` to stop on the final line.
+</ParamField>
+
+<ParamField query="multiline" type="boolean" default="false">
+  When `true`, lines are displayed together on multiple rows rather than retyped one at a time on a single row. Useful for showing several lines of code simultaneously.
+</ParamField>
+
+---
+
+## Combined Example
+
+The following URL uses several parameters together to produce a centered, slow-typing SVG in a custom font with a pause between lines:
+
+```url
+https://readme-typing-svg.demolab.com/?lines=Hello+World;I+build+cool+things;Welcome+to+my+profile&font=Fira+Code&color=36BCF7&size=22&width=500&height=60&center=true&vCenter=true&duration=4000&pause=1000
+```
+
+Breaking it down:
+
+| Parameter | Value | Effect |
+|-----------|-------|--------|
+| `lines` | `Hello+World;I+build+cool+things;Welcome+to+my+profile` | Three lines to cycle through |
+| `font` | `Fira+Code` | Uses the Fira Code Google Font |
+| `color` | `36BCF7` | Light blue text |
+| `size` | `22` | Slightly larger than default |
+| `width` | `500` | Wider canvas for longer text |
+| `height` | `60` | Taller canvas |
+| `center` | `true` | Horizontally centered |
+| `vCenter` | `true` | Vertically centered |
+| `duration` | `4000` | 4 s to type each line |
+| `pause` | `1000` | 1 s pause before deleting |
