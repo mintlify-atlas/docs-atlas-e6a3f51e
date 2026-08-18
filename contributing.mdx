@@ -1,5 +1,5 @@
 ---
-title: "Contributing to Readme Typing SVG"
+title: "Contribute to Readme Typing SVG — Bugs, PRs & Dev Setup"
 sidebarTitle: "Contributing"
 description: "Learn how to report bugs, suggest features, submit pull requests, and run the Readme Typing SVG service locally for development and testing."
 ---
@@ -43,14 +43,41 @@ It covers branching conventions, commit message style, and the review process. T
     ```
   </Step>
 
-  <Step title="Install PHP">
-    PHP is required to run the service locally. Install it via your system package manager or download it from [php.net](https://www.php.net/downloads).
+  <Step title="Install PHP and Composer">
+    This is a PHP project. Both **PHP 8.1+** and **[Composer](https://getcomposer.org)** are required to run the service locally.
 
-    Verify your installation:
+    **Linux:**
+
+    ```bash
+    sudo apt-get install php php-curl
+    sudo apt-get install composer
+    ```
+
+    **macOS** (using [Homebrew](https://brew.sh)):
+
+    ```bash
+    brew install php
+    brew install composer
+    ```
+
+    **Windows:** Install PHP from [XAMPP](https://www.apachefriends.org/index.html) or [php.net](https://windows.php.net/download), then download [Composer](https://getcomposer.org/download/).
+
+    Verify your installations:
 
     ```bash
     php --version
+    composer --version
     ```
+  </Step>
+
+  <Step title="Start the local server">
+    Use Composer to start the development server:
+
+    ```bash
+    composer start
+    ```
+
+    Then open [http://localhost:8000/](http://localhost:8000/) and add parameters to run the project locally (e.g. `http://localhost:8000/?lines=Hello+World`).
   </Step>
 
   <Step title="Explore the source files">
@@ -65,10 +92,11 @@ It covers branching conventions, commit message style, and the review process. T
   </Step>
 
   <Step title="Run the tests">
-    Before submitting a pull request, run the existing test suite to confirm nothing is broken:
+    Install PHPUnit via Composer, then run the full test suite:
 
     ```bash
-    php -r "require 'tests/run_tests.php';"
+    composer install
+    composer test
     ```
 
     Add new tests when your change introduces new behavior or fixes a regression.

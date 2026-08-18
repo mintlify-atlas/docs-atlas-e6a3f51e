@@ -1,5 +1,5 @@
 ---
-title: "Frequently Asked Questions — Readme Typing SVG"
+title: "Frequently Asked Questions about Readme Typing SVG"
 sidebarTitle: "FAQ"
 description: "Answers to common questions about embedding, text cutoff, centering, multiline spaces, dark mode, and creating a GitHub profile README."
 ---
@@ -59,11 +59,13 @@ This page answers the most common questions developers have when integrating Rea
   <Accordion title="How do I add multiple spaces in the middle of a line?">
     SVG and XML — like HTML — collapse consecutive whitespace characters into a single space. Encoding extra spaces with `+` or `%20` will not preserve them.
 
-    **Workaround:** use alternate whitespace characters that are not collapsed, such as the **en-space** or **hair space**. You can copy these directly from [qwerty.dev/whitespace](https://qwerty.dev/whitespace) and paste them into your `lines` parameter:
+    **Workaround:** use alternate whitespace characters that are not collapsed, such as the **en-space** (`\u2002`) or **hair space** (`\u200A`). You can copy these directly from [qwerty.dev/whitespace](https://qwerty.dev/whitespace) and paste them into your `lines` parameter. For example, using en-spaces between words:
 
     ```
-    https://readme-typing-svg.demolab.com/?lines=Word1&nbsp;&nbsp;&nbsp;Word2
+    https://readme-typing-svg.demolab.com/?lines=Word1   Word2
     ```
+
+    (The spaces between `Word1` and `Word2` above are Unicode en-space characters, not regular ASCII spaces.)
 
     Because these are non-standard Unicode whitespace characters rather than plain ASCII spaces, the SVG renderer preserves them as written.
   </Accordion>

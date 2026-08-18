@@ -1,5 +1,5 @@
 ---
-title: "Multiline Mode: Display All Text Lines at Once"
+title: "Multiline Mode: Display Multiple Text Lines at Once"
 sidebarTitle: "Multiline"
 description: "Use Readme Typing SVG multiline mode to type text across multiple stacked lines instead of retyping each sentence on a single line."
 ---
@@ -12,7 +12,7 @@ Readme Typing SVG's multiline mode changes how the `lines` parameter is rendered
   <Tab title="Single-Line (default)">
     Each entry in `lines` is typed, paused, then deleted before the next entry begins — all on the same line. This is ideal for cycling through roles, taglines, or skills:
 
-    ```
+    ```text
     https://readme-typing-svg.demolab.com/?lines=Software+Engineer;Open+Source+Contributor;Coffee+Enthusiast
     ```
 
@@ -21,7 +21,7 @@ Readme Typing SVG's multiline mode changes how the `lines` parameter is rendered
   <Tab title="Multiline">
     Each entry in `lines` is typed on a new line directly below the previous one, building up a visible block of text. This suits code snippets, bullet lists, or any content where all lines should be visible simultaneously:
 
-    ```
+    ```text
     https://readme-typing-svg.demolab.com/?lines=const+name+%3D+%22Alice%22;const+role+%3D+%22Engineer%22;console.log(name%2C+role);&multiline=true&font=Fira+Code&width=400&height=100
     ```
 
@@ -43,7 +43,7 @@ With multiline mode enabled, all lines stack vertically inside the SVG canvas. T
 
 A useful starting formula:
 
-```
+```text
 height = number_of_lines × 30
 ```
 
@@ -57,7 +57,7 @@ Then adjust upward or downward based on your `size` (font size) and preferred li
 
 The URL below renders three JavaScript lines stacked in a monospaced font:
 
-```
+```text
 https://readme-typing-svg.demolab.com/?lines=const+name+%3D+%22Alice%22;const+role+%3D+%22Engineer%22;console.log(name%2C+role);&multiline=true&font=Fira+Code&width=400&height=100
 ```
 
@@ -77,14 +77,14 @@ Embed it in your Markdown README with a standard image link:
   <Tab title="repeat=true (default)">
     After all lines are typed, the animation loops back and retypes the full block from line one. Good for animated intros that play on every page load.
 
-    ```
+    ```text
     ?lines=Line+One;Line+Two;Line+Three&multiline=true&height=100&repeat=true
     ```
   </Tab>
   <Tab title="repeat=false">
     The animation types each line once and then halts on the completed block. Useful when you want a static-looking result after the initial animation plays.
 
-    ```
+    ```text
     ?lines=Line+One;Line+Two;Line+Three&multiline=true&height=100&repeat=false
     ```
   </Tab>

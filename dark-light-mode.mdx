@@ -1,6 +1,6 @@
 ---
-title: "Dark Mode and Light Mode SVGs for GitHub READMEs"
-sidebarTitle: "Dark & Light Mode"
+title: "Dark and Light Mode SVGs for GitHub README Profiles"
+sidebarTitle: "Dark & Light"
 description: "Serve different Readme Typing SVG images for dark and light GitHub themes using the HTML picture element and prefers-color-scheme media queries."
 ---
 
@@ -12,7 +12,7 @@ GitHub added support for theme-aware images in May 2022, letting you display a d
 
 The HTML `<picture>` element accepts one or more `<source>` tags, each with a `media` attribute that targets a CSS media query. When a user's system or GitHub preference matches the media query, that source is used. The `<img>` tag at the end acts as the fallback for browsers or renderers that don't support `<picture>`, and also serves as the **light-mode default**.
 
-```
+```text
 <picture>
   └── <source media="(prefers-color-scheme: dark)">   ← dark-mode SVG
   └── <img>                                            ← light-mode fallback SVG
